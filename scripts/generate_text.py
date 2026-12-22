@@ -1,9 +1,9 @@
-from mistral_client import get_client  # Import function to get client
+from mistral_client import get_client, DEFAULT_TIMEOUT  # Import function to get client and default timeout
 import traceback  # For capturing error traces
 from mistralai.models import HTTPValidationError  # type: ignore
 
 
-def generate_text(prompt, model, result_var, temperature, max_tokens, stop_sequence, SetVar, PrintException):
+def generate_text(prompt, model, result_var, temperature, max_tokens, stop_sequence, SetVar, PrintException, timeout=DEFAULT_TIMEOUT):
     """
     Generate text using the Mistral AI client and assign it to the specified variable.
 
@@ -15,6 +15,7 @@ def generate_text(prompt, model, result_var, temperature, max_tokens, stop_seque
     :param stop_sequence: Optional stop sequence to end text generation.
     :param SetVar: Function to set variables in Rocketbot.
     :param PrintException: Function to print exceptions in Rocketbot.
+    :param timeout: Time in seconds until the request to MistraAI times out.
     """
     try:
         # Get the client
@@ -42,7 +43,8 @@ def generate_text(prompt, model, result_var, temperature, max_tokens, stop_seque
             messages=messages,
             temperature=float(temperature or 0.7),
             max_tokens=int(max_tokens or 100),
-            stop=[stop_sequence] if stop_sequence else None
+            stop=[stop_sequence] if stop_sequence else None,
+            timeout_ms=timeout*1000
         )
 
         # Debug: Print the full response and the generated message content

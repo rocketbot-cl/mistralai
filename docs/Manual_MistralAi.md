@@ -8,7 +8,7 @@ Module to interact with Mistral AI models from Rocketbot.
 
 *Read this in other languages: [English](Manual_mistralai.md), [Português](Manual_mistralai.pr.md), [Español](Manual_mistralai.es.md)*
   
-  ![banner](imgs/Banner_MistralAi.jpg)
+![banner](imgs/Banner_mistralai.jpg)
 ## How to install this module
   
 To install the module in Rocketbot Studio, it can be done in two ways:
@@ -31,6 +31,7 @@ Establish connection to Mistral AI
 |Parameters|Description|example|
 | --- | --- | --- |
 |API Key|Your Mistral API key|sk-abc123...|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.|300|
 |Assign to variable|Variable name to store the connection|mistralResult|
 
 ### Get Models
@@ -38,6 +39,7 @@ Establish connection to Mistral AI
 Retrieve available models from Mistral AI
 |Parameters|Description|example|
 | --- | --- | --- |
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.|300|
 |Assign to variable|Variable name to store the list of models|modelsResult|
 
 ### Generate Text
@@ -51,6 +53,7 @@ Generate text using Mistral AI
 |Temperature (optional)|Controls the randomness of text generation (0.0 a 0.7)|0.7|
 |Maximum tokens (optional)|Maximum number of tokens to generate|100|
 |Stop sequence (optional)|Optional sequence to stop text generation|RPA tool|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.|300|
 
 ### OCR to Image/PDF
   
@@ -59,4 +62,5 @@ Process an image or PDF with Mistral AI OCR
 | --- | --- | --- |
 |Model|Name of the OCR model to use|mistral-ocr-latest|
 |File or URL|Allows uploading a local file or entering a url to an online file|Path or URL of the file|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.|300|
 |Assign to variable|Variable name to store the OCR result|ocrResult|
