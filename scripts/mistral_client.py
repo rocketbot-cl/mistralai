@@ -1,6 +1,8 @@
 # Variable global para almacenar la conexión
 mod_model_Mistral = None
 
+DEFAULT_TIMEOUT = 300 #sg
+
 def set_client(client):
     """
     Establece el cliente global de Mistral.

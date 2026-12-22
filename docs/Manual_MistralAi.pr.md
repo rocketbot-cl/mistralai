@@ -7,8 +7,8 @@
 Módulo para interagir com os modelos do Mistral AI a partir do Rocketbot.  
 
 *Read this in other languages: [English](Manual_mistralai.md), [Português](Manual_mistralai.pr.md), [Español](Manual_mistralai.es.md)*
-
-![banner](imgs/Banner_MistralAi.jpg)
+  
+![banner](imgs/Banner_mistralai.jpg)
 ## Como instalar este módulo
   
 Para instalar o módulo no Rocketbot Studio, pode ser feito de duas formas:
@@ -31,6 +31,7 @@ Estabelece conexão com Mistral AI
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
 |API Key|Sua chave de API do Mistral|sk-abc123...|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 300 (5 min). Se excedido, o comando gera um erro.|300|
 |Atribuir à variável|Nome da variável para armazenar a conexão|resultadoMistral|
 
 ### Obter Modelos
@@ -38,6 +39,7 @@ Estabelece conexão com Mistral AI
 Recupera os modelos disponíveis do Mistral AI
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 300 (5 min). Se excedido, o comando gera um erro.|300|
 |Atribuir à variável|Nome da variável para armazenar a lista de modelos|resultadoModelos|
 
 ### Gerar Texto
@@ -51,6 +53,7 @@ Gera texto usando o Mistral AI
 |Temperatura (opcional)|Controla a aleatoriedade da geração de texto (0.0 a 0.7)|0.7|
 |Máximo de tokens (opcional)|Número máximo de tokens a serem gerados|100|
 |Sequência de parada (opcional)|Sequência opcional para parar a geração de texto|ferramenta RPA|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 300 (5 min). Se excedido, o comando gera um erro.|300|
 
 ### OCR para Imagem/PDF
   
@@ -59,4 +62,5 @@ Processa uma imagem ou PDF com o OCR do Mistral AI
 | --- | --- | --- |
 |Modelo|Nome do modelo OCR a ser usado|mistral-ocr-latest|
 |Arquivo ou URL|Permite fazer o upload de um arquivo local ou entrar uma url para um arquivo online|Caminho ou URL do arquivo|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 300 (5 min). Se excedido, o comando gera um erro.|300|
 |Atribuir à variável|Nome da variável para armazenar o resultado do OCR|resultadoOCR|

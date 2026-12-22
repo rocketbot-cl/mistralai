@@ -1,5 +1,5 @@
 from mistralai import Mistral  # type: ignore
-from mistral_client import set_client  # Import function to set client
+from mistral_client import set_client, DEFAULT_TIMEOUT  # Import function to set client and default timeout
 from mistralai.models import SDKError  # type: ignore
 
 # Global variable to store connection
@@ -12,7 +12,7 @@ except NameError:
     mod_model_Mistral = None
 
 
-def connect_to_mistral(api_key, result_var, SetVar, PrintException):
+def connect_to_mistral(api_key, result_var, SetVar, PrintException, timeout=DEFAULT_TIMEOUT):
     """
     Connect to Mistral AI using the official SDK and store the connection globally.
 
@@ -20,6 +20,7 @@ def connect_to_mistral(api_key, result_var, SetVar, PrintException):
     :param result_var: Name of the variable to store the result.
     :param SetVar: Function to set variables in Rocketbot.
     :param PrintException: Function to print exceptions in Rocketbot.
+    :param timeout: Time in seconds until the request to MistraAI times out.
     """
     global mod_model_Mistral
 
@@ -33,7 +34,7 @@ def connect_to_mistral(api_key, result_var, SetVar, PrintException):
 
         try:
             # Test the connection by listing models
-            models_list = client.models.list()
+            models_list = client.models.list(timeout_ms=timeout*1000)
 
             # Validate that the response contains models
             if hasattr(models_list, 'data') and models_list.data:

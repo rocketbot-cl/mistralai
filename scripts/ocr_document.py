@@ -1,4 +1,4 @@
-from mistral_client import get_client  # Importar la función para obtener el cliente
+from mistral_client import get_client, DEFAULT_TIMEOUT  # Importar la función para obtener el cliente and default timeout
 import base64
 import traceback
 import mimetypes  # Importar mimetypes para detectar el tipo de archivo
@@ -9,11 +9,12 @@ import os  # Para validar la existencia de archivos locales
 from mistralai.models import SDKError  # type: ignore
 
 
-def is_valid_url(url):
+def is_valid_url(url, timeout):
     """
     Validate if a URL is accessible and is a valid image or PDF.
     
     :param url: URL to validate
+    :param timeout: Time in seconds until the request to `url` times out.
     :return: tuple (is_valid, is_pdf, error_message)
     """
     try:
@@ -23,7 +24,7 @@ def is_valid_url(url):
             return False, False, "Invalid URL"
 
         # Try to get headers without downloading the full content
-        response = requests.head(url, allow_redirects=True)
+        response = requests.head(url, allow_redirects=True, timeout= float(timeout))
         if response.status_code != 200:
             return False, False, f"URL is not accessible (Status: {response.status_code})"
 
@@ -107,7 +108,7 @@ def convert_markdown_table_to_text(text):
     return '\n'.join(result)
 
 
-def process_file(model, file_path, result_var, SetVar, PrintException):
+def process_file(model, file_path, result_var, SetVar, PrintException, timeout=DEFAULT_TIMEOUT):
     """
     Process a file (PDF or image) with Mistral AI OCR.
 
@@ -116,6 +117,7 @@ def process_file(model, file_path, result_var, SetVar, PrintException):
     :param result_var: Name of the variable to store the OCR result.
     :param SetVar: Function to set variables in Rocketbot.
     :param PrintException: Function to print exceptions in Rocketbot.
+    :param timeout: Time in seconds until the request to MistraAI times out.
     """
     try:
         # Get the existing client
@@ -136,7 +138,7 @@ def process_file(model, file_path, result_var, SetVar, PrintException):
         
         if is_url:
             # Validate URL and get file type
-            is_valid, is_pdf, error_msg = is_valid_url(file_path)
+            is_valid, is_pdf, error_msg = is_valid_url(file_path, timeout)
             if not is_valid:
                 raise Exception(f"Invalid or inaccessible URL: {error_msg}")
                 
@@ -179,7 +181,8 @@ def process_file(model, file_path, result_var, SetVar, PrintException):
             response = client.ocr.process(
                 model=model,
                 document=document,
-                include_image_base64=not is_pdf  # Only include base64 for images
+                include_image_base64=not is_pdf,  # Only include base64 for images
+                timeout_ms=timeout*1000
             )
         except SDKError as e:
             if "Invalid model" in str(e):

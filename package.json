@@ -16,7 +16,7 @@
   "mac": true,
   "docker": false,
   "dependencies": {
-    "mistralai": "1.8.2"
+    "mistralai": "1.8.3"
   },
   "title": {
     "es": "Mistral AI",
@@ -71,6 +71,27 @@
           {
             "type": "input",
             "placeholder": {
+                "es": "300",
+                "en": "300",
+                "pr": "300"
+            },
+            "title": {
+                "es": "Tiempo máximo de respuesta (seg):",
+                "en": "Response timeout (sec):",
+                "pr": "Tempo máximo de resposta (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos de espera de la respuesta. Por defecto 300 (5 min). Si se supera, el comando lanza un error.",
+                "en": "Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.",
+                "pr": "Segundos máximos de espera da resposta. Padrão 300 (5 min). Se excedido, o comando gera um erro."
+            },
+            "id": "timeout",
+            "css": "col-md-6",
+            "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
               "es": "resultadoMistral",
               "en": "mistralResult",
               "pr": "resultadoMistral"
@@ -91,7 +112,7 @@
               "pr": "Nome da variável sem {}"
             },
             "id": "result_var",
-            "css": "col-md-6",
+            "css": "col-md-12",
             "remove_vars": true,
             "required": true
           }
@@ -131,6 +152,27 @@
       "form": {
         "css": "modal-lg",
         "inputs": [
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "300",
+                "en": "300",
+                "pr": "300"
+            },
+            "title": {
+                "es": "Tiempo máximo de respuesta (seg):",
+                "en": "Response timeout (sec):",
+                "pr": "Tempo máximo de resposta (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos de espera de la respuesta. Por defecto 300 (5 min). Si se supera, el comando lanza un error.",
+                "en": "Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.",
+                "pr": "Segundos máximos de espera da resposta. Padrão 300 (5 min). Se excedido, o comando gera um erro."
+            },
+            "id": "timeout",
+            "css": "col-md-6",
+            "required": false
+          },
           {
             "type": "input",
             "placeholder": {
@@ -345,6 +387,27 @@
             "id": "stop_sequence",
             "css": "col-md-6",
             "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "300",
+                "en": "300",
+                "pr": "300"
+            },
+            "title": {
+                "es": "Tiempo máximo de respuesta (seg):",
+                "en": "Response timeout (sec):",
+                "pr": "Tempo máximo de resposta (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos de espera de la respuesta. Por defecto 300 (5 min). Si se supera, el comando lanza un error.",
+                "en": "Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.",
+                "pr": "Segundos máximos de espera da resposta. Padrão 300 (5 min). Se excedido, o comando gera um erro."
+            },
+            "id": "timeout",
+            "css": "col-md-6",
+            "required": false
           }
         ]
       },
@@ -423,6 +486,27 @@
             "id": "file_path",
             "css": "col-md-6",
             "required": true
+          },
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "300",
+                "en": "300",
+                "pr": "300"
+            },
+            "title": {
+                "es": "Tiempo máximo de respuesta (seg):",
+                "en": "Response timeout (sec):",
+                "pr": "Tempo máximo de resposta (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos de espera de la respuesta. Por defecto 300 (5 min). Si se supera, el comando lanza un error.",
+                "en": "Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.",
+                "pr": "Segundos máximos de espera da resposta. Padrão 300 (5 min). Se excedido, o comando gera um erro."
+            },
+            "id": "timeout",
+            "css": "col-md-6",
+            "required": false
           },
           {
             "type": "input",

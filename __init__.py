@@ -40,16 +40,31 @@ from conect_mistral import connect_to_mistral  # type: ignore
 from get_models import get_models  # type: ignore
 from generate_text import generate_text  # type: ignore
 from ocr_document import process_file  # type: ignore
+from mistral_client import DEFAULT_TIMEOUT #type: ignore
+
+def to_seconds(timeout_value, default):
+    timeout = default
+    if timeout_value not in (None, ""):
+        try:
+            timeout = int(timeout_value)
+        except ValueError:
+            raise Exception("The timeout must be a number in seconds")
+        if timeout <= 0:
+            raise Exception("The Timeout must be greater than 0")
+
+    return timeout
 
 try:
     if module == "connect":
         api_key = GetParams("api_key")
         result_var = GetParams("result_var")
-        connect_to_mistral(api_key, result_var, SetVar, PrintException)
+        timeout = to_seconds(GetParams("timeout") or "", DEFAULT_TIMEOUT)
+        connect_to_mistral(api_key, result_var, SetVar, PrintException, timeout=timeout)
 
     elif module == "get_models":
         result_var = GetParams("result_var")
-        get_models(result_var, SetVar, PrintException)
+        timeout = to_seconds(GetParams("timeout") or "", DEFAULT_TIMEOUT)
+        get_models(result_var, SetVar, PrintException, timeout=timeout)
 
     elif module == "generate_text":
         prompt = GetParams("prompt")
@@ -58,14 +73,16 @@ try:
         temperature = GetParams("temperature")
         max_tokens = GetParams("max_tokens")
         stop_sequence = GetParams("stop_sequence")
+        timeout = to_seconds(GetParams("timeout") or "", DEFAULT_TIMEOUT)
         generate_text(prompt, model, result_var, temperature,
-                      max_tokens, stop_sequence, SetVar, PrintException)
+                      max_tokens, stop_sequence, SetVar, PrintException, timeout=timeout)
 
     elif module == "ocr_document":
         model = GetParams("model")
         file_path = GetParams("file_path")
         result_var = GetParams("result_var")
-        process_file(model, file_path, result_var, SetVar, PrintException)
+        timeout = to_seconds(GetParams("timeout") or "", DEFAULT_TIMEOUT)
+        process_file(model, file_path, result_var, SetVar, PrintException, timeout=timeout)
     
     else:
         raise Exception(f"El módulo '{module}' no está implementado.")
